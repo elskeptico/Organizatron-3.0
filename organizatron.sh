@@ -2,6 +2,8 @@
 
 mkdir organizatron
 
+echo "Thank you for using\n  ___                        _          _               _____  ___  \n / _ \ _ __ __ _  __ _ _ __ (_)______ _| |_ _ __ ___   |___ / / _ \ \n| | | | '__/ _' |/ _' | '_ \| |_  / _' | __| '__/ _ \    |_ \| | | |\n| |_| | | | (_| | (_| | | | | |/ / (_| | |_| | | (_) |  ___) | |_| |\n \___/|_|  \__, |\__,_|_| |_|_/___\__,_|\__|_|  \___/  |____(_)___/ \n           |___/                                                    \nNo, there is not a 1.0 or 2.0, 3.0 is part of the name, don't worry about it bro\n\nIf you did not the first time, run TODO so that organizatron can add the functions to your base shell. If you close the shell/terminal app you will have to run this file again.\n\nCOMMAND LIST\nAll functions run in the chosen directory, enterable below.\n\nFOLDER SORT\nText to enter: foldersort\nDesc: This command will sort all files in the chosen folder into folders corresponding to their type (images, videos, archives, text, sourcecode). Files in existing folders will not be sorted.\n\nCLEAR OLD FILES\nID: clearold\nDesc: Clear all files in the chosen folder older than the entered amount of days. Files in folders will not be deleted. Removed files cannot be recovered - be careful!\n\n"
+
 function foldersort() {
     find . -type f > .organizatrontemp.txt
     if grep -Fxq ".png" .organizatrontemp.txt
@@ -136,83 +138,83 @@ function foldersort() {
     fi
     if grep -Fxq ".html" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.html programming/
+            mkdir -p sourcecode
+            mv -i *.html sourcecode/
     fi
     if grep -Fxq ".css" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.css programming/
+            mkdir -p sourcecode
+            mv -i *.css sourcecode/
     fi
     if grep -Fxq ".js" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.js programming/
+            mkdir -p sourcecode
+            mv -i *.js sourcecode/
     fi
     if grep -Fxq ".jsx" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.jsx programming/
+            mkdir -p sourcecode
+            mv -i *.jsx sourcecode/
     fi
     if grep -Fxq ".php" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.php programming/
+            mkdir -p sourcecode
+            mv -i *.php sourcecode/
     fi
     if grep -Fxq ".py" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.py programming/
+            mkdir -p sourcecode
+            mv -i *.py sourcecode/
     fi
     if grep -Fxq ".jar" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.jar programming/
+            mkdir -p sourcecode
+            mv -i *.jar sourcecode/
     fi
     if grep -Fxq ".json" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.json programming/
+            mkdir -p sourcecode
+            mv -i *.json sourcecode/
     fi
     if grep -Fxq ".class" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.class programming/
+            mkdir -p sourcecode
+            mv -i *.class sourcecode/
     fi
     if grep -Fxq ".sh" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.sh programming/
+            mkdir -p sourcecode
+            mv -i *.sh sourcecode/
     fi
     if grep -Fxq ".cpp" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.cpp programming/
+            mkdir -p sourcecode
+            mv -i *.cpp sourcecode/
     fi
     if grep -Fxq ".c" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.c programming/
+            mkdir -p sourcecode
+            mv -i *.c sourcecode/
     fi
     if grep -Fxq ".sql" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.sql programming/
+            mkdir -p sourcecode
+            mv -i *.sql sourcecode/
     fi
     if grep -Fxq ".cs" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.cs programming/
+            mkdir -p sourcecode
+            mv -i *.cs sourcecode/
     fi
     if grep -Fxq ".lua" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.lua programming/
+            mkdir -p sourcecode
+            mv -i *.lua sourcecode/
     fi
     if grep -Fxq ".mhtml" .organizatrontemp.txt
         then
-            mkdir -p programming
-            mv -i *.mhtml programming/
+            mkdir -p sourcecode
+            mv -i *.mhtml sourcecode/
     fi
     find . -type f > .organizatrontemp.txt
     if grep -Fxq "." .organizatrontemp.txt
@@ -234,4 +236,13 @@ function clearold() {
         echo "Not a valid value"
     else
         find . -mindepth 1 -maxdepth 1 -type d -ctime +$age | xargs rm -f
+}
+
+function dateprefix() {
+    for file in *
+    do
+        stat -c '%w' $file > .organizatrontemp.txt
+        head -c 10 .organizatrontemp.txt > .organizatrontemp.txt
+        mv -- "$file" "$(.organizatron.txt)-$file"
+    done
 }
